@@ -14,7 +14,7 @@ export const ORDER_STEPS: { title: string; you: string; receive: string }[] = [
   { title: "Enquiry", you: "Send the product, quantity, packing and destination port.", receive: "Our questions, if any detail is missing, and the options that fit your market." },
   { title: "Quote", you: "Compare the price, packing and trade term.", receive: "A written quote with the specification, price, estimated loading schedule and validity date." },
   { title: "Sample", you: "Check the sample, or have it tested by a laboratory you choose.", receive: `A product sample by ${joinOr(company.sampleCouriers)}. Any charges are confirmed before dispatch.` },
-  { title: "Contract and payment", you: `Accept the proforma invoice and arrange payment. New buyers: ${company.paymentTerms.newBuyers}, or ask for an LC or other agreed terms. Repeat buyers: ${company.paymentTerms.repeatBuyers}.`, receive: "A proforma invoice that puts every agreed detail in writing." },
+  { title: "Contract and payment", you: `Accept the proforma invoice and arrange payment on the agreed terms. You can ask for an LC. Repeat buyers: ${company.paymentTerms.repeatBuyers}.`, receive: "A proforma invoice that puts every agreed detail in writing." },
   { title: "Preparation and checks", you: "Approve the artwork for private label, and tell us if you want an SGS inspection.", receive: "News of any delay we become aware of, and the inspection report if you ordered one." },
   { title: "Shipment", you: "Pass the documents to your customs broker and arrange import clearance.", receive: "The bill of lading details and the agreed set of shipping documents." },
 ];

@@ -31,13 +31,14 @@ const SECTIONS: { title: string; points: string[] }[] = [
     points: [
       "The enquiry form is sent by our website straight to our email inbox. Our email is provided by Google, and WhatsApp messages are handled by WhatsApp under its own privacy policy.",
       "Our website hosting provider may keep technical logs, such as IP addresses, to run and protect the site. The enquiry form also uses your IP address for a short time to limit spam.",
+      "The map on our contact page comes from Google Maps. When it loads, Google receives your IP address and may set its own cookies.",
       "For samples and orders, we share what is needed with couriers, shipping lines, banks, inspection companies and government offices.",
       "These services may handle your details in other countries.",
     ],
   },
   {
     title: "Cookies",
-    points: ["This website does not use advertising or analytics cookies."],
+    points: ["This website does not use advertising or analytics cookies. The Google map on the contact page may set cookies from Google."],
   },
   {
     title: "How long we keep it",

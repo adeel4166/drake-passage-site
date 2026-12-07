@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import { Container } from "@/components/ui/Container";
 import { ContactDetails } from "@/components/contact/ContactDetails";
+import { OfficeMap } from "@/components/contact/OfficeMap";
 import { EnquiryFormLoader } from "@/components/contact/EnquiryFormLoader";
 import { getCategories, getProductsByCategory } from "@/lib/catalog";
 import { FaqList } from "@/components/ui/FaqList";
@@ -32,6 +33,11 @@ export default function ContactPage() {
           <EnquiryFormLoader categories={formCategories} />
         </section>
       </div>
+      <section id="location" className="mt-20 scroll-mt-24">
+        <h2>Find our office</h2>
+        <p className="mt-2 mb-6 text-muted">{company.address}</p>
+        <OfficeMap />
+      </section>
       <section id="faq" className="mt-20 max-w-3xl scroll-mt-24">
         <h2 className="mb-6">Frequently asked questions</h2>
         <FaqList items={FAQS} />

@@ -34,7 +34,6 @@ export const TERMS: { id: string; title: string; points: string[] }[] = [
     id: "payment",
     title: "Payment",
     points: [
-      `New buyers: ${company.paymentTerms.newBuyers}.`,
       `Repeat buyers: ${company.paymentTerms.repeatBuyers}.`,
       "We also accept payment by letter of credit (LC), or on other terms mutually agreed with the buyer. The method agreed for your order is written on the proforma invoice.",
       "An LC must be opened by a bank acceptable to us, on wording agreed before it is issued.",

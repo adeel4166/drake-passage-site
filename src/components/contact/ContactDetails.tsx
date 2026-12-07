@@ -10,7 +10,7 @@ export function ContactDetails() {
       <dl className="mt-6 space-y-4">
         <div><dt className="text-salt/70 text-[15px]">Phone / WhatsApp</dt><dd className="m-0 font-semibold"><a href={`tel:+${company.phoneE164}`} className="text-salt no-underline">{company.phoneDisplay}</a></dd></div>
         <div><dt className="text-salt/70 text-[15px]">Email</dt><dd className="m-0 font-semibold"><a href={`mailto:${company.email}`} className="text-salt no-underline">{company.email}</a></dd></div>
-        <div><dt className="text-salt/70 text-[15px]">Office</dt><dd className="m-0 font-semibold">{company.address}</dd></div>
+        <div><dt className="text-salt/70 text-[15px]">Office</dt><dd className="m-0 font-semibold">{company.address}<a href={`https://www.google.com/maps/search/?api=1&query=${company.mapPoint}`} target="_blank" rel="noopener noreferrer" className="mt-1 block text-teal-bright">Open in Google Maps</a></dd></div>
         <div><dt className="text-salt/70 text-[15px]">Hours</dt><dd className="m-0 font-semibold">{company.hours}</dd></div>
       </dl>
       <div className="mt-8"><Button href={whatsAppUrl()} external variant="whatsapp">Chat on WhatsApp</Button></div>

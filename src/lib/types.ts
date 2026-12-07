@@ -65,8 +65,9 @@ export interface Company {
   email: string;
   office: string;
   address: string;
+  mapPoint: string;
   hours: string;
   tradeTerms: TradeTerm[];
-  paymentTerms: { newBuyers: string; repeatBuyers: string; alternative: string };
+  paymentTerms: { repeatBuyers: string; alternative: string };
   sampleCouriers: string[];
 }
