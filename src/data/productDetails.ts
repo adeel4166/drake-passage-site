@@ -4,7 +4,7 @@ export interface ProductDetails {
   overview: string;        // 2–3 sentences: what it is, who buys it, what it's used for
   origin: string;          // city and country only, e.g. "Khewra, Pakistan"
   process: string;         // 2–3 sentences: how it is sourced, cleaned/sorted/graded/milled and packed for export
-  specs: ProductSpec[];    // 4–7 rows of {label, value}
+  specs: ProductSpec[];    // only what can be seen, measured or chosen; lab figures belong to a tested lot
   packagingOptions: string[]; // 3–5 export packing options
   uses?: string[];         // optional, 3–5 short items
 }
@@ -31,9 +31,6 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
       "Rock salt is selected by colour at the mine, then washed, sun-dried and crushed. It is sieved into fine and coarse grades, passed over magnets to remove metal particles and packed to the buyer's chosen size and label.",
     specs: [
       { label: "Colour", value: "Dark pink to reddish pink" },
-      { label: "Sodium chloride (NaCl)", value: "Min 97% (typical)" },
-      { label: "Moisture", value: "Max 0.2%" },
-      { label: "Insoluble matter", value: "Max 0.5% (typical)" },
       { label: "Grain sizes", value: "Fine 0–1 mm, medium 1–3 mm, coarse 2–5 mm" },
       { label: "Additives", value: "None, no anti-caking agent unless requested" },
     ],
@@ -48,9 +45,6 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
       "Light pink rock is sorted by colour, washed, dried and crushed. The salt is screened into fine and coarse grain sizes, passed over magnets and checked for colour consistency before packing.",
     specs: [
       { label: "Colour", value: "Light pink, even shade" },
-      { label: "Sodium chloride (NaCl)", value: "Min 98% (typical)" },
-      { label: "Moisture", value: "Max 0.2%" },
-      { label: "Insoluble matter", value: "Max 0.5% (typical)" },
       { label: "Grain sizes", value: "Fine 0–1 mm, medium 1–3 mm, coarse 2–5 mm" },
       { label: "Additives", value: "None, no anti-caking agent unless requested" },
     ],
@@ -65,9 +59,6 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
       "White rock is hand-sorted from coloured pieces, washed, dried and crushed. It is sieved into fine and coarse grades, passed over magnets and packed in clean, food-grade packing.",
     specs: [
       { label: "Colour", value: "White to off-white, translucent" },
-      { label: "Sodium chloride (NaCl)", value: "Min 98.5% (typical)" },
-      { label: "Moisture", value: "Max 0.2%" },
-      { label: "Insoluble matter", value: "Max 0.3% (typical)" },
       { label: "Grain sizes", value: "Fine 0–1 mm, medium 1–3 mm, coarse 2–5 mm" },
       { label: "Additives", value: "None, no anti-caking agent unless requested" },
     ],
@@ -84,7 +75,6 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
       { label: "Colour", value: "Dark brownish black lumps, pinkish grey when ground" },
       { label: "Aroma", value: "Distinct sulphurous aroma" },
       { label: "Composition", value: "Mainly sodium chloride, with natural sulphur compounds" },
-      { label: "Moisture", value: "Max 0.5% (typical)" },
       { label: "Forms", value: "Lumps, coarse granules 1–3 mm, fine powder" },
     ],
     packagingOptions: EDIBLE_SALT_PACKING,
@@ -185,8 +175,6 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
     specs: [
       { label: "Colour", value: "Pink, light pink or white" },
       { label: "Grain sizes", value: "Fine 0.5–1 mm, medium 2–5 mm, coarse 5–10 mm" },
-      { label: "Sodium chloride (NaCl)", value: "Min 97% (typical)" },
-      { label: "Moisture", value: "Max 0.2%" },
       { label: "Additives", value: "Plain, scents and oils added by the buyer or on request" },
     ],
     packagingOptions: [
@@ -249,7 +237,6 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
       { label: "Weight range", value: "Approx. 2–5 kg, larger blocks up to 10 kg" },
       { label: "Shape", value: "Natural lumps or shaped blocks" },
       { label: "Fitting", value: "Drilled with rope for hanging" },
-      { label: "Sodium chloride (NaCl)", value: "Min 95% (typical), with natural trace minerals" },
       { label: "Custom sizes", value: "Custom weights on request" },
     ],
     packagingOptions: [
@@ -270,8 +257,6 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
       { label: "Forms", value: "Lumps and crushed grades" },
       { label: "Lump size", value: "Approx. 5–20 cm" },
       { label: "Crushed grades", value: "0–5 mm, 5–10 mm or as per buyer's specification" },
-      { label: "Sodium chloride (NaCl)", value: "Min 95% (typical)" },
-      { label: "Moisture", value: "Max 0.5% (typical)" },
     ],
     packagingOptions: [
       "25 kg or 50 kg PP bags",
@@ -289,11 +274,6 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
     process:
       "Paddy is steamed and dried before milling, which firms the grain and reduces breakage. It is then hulled, polished, sortexed (colour sorted) and graded by length to remove broken, chalky and discoloured grains before packing.",
     specs: [
-      { label: "Average grain length", value: "8.3–8.4 mm (typical)" },
-      { label: "Moisture", value: "Max 12.5%" },
-      { label: "Broken grains", value: "Max 1%" },
-      { label: "Damaged and discoloured", value: "Max 0.5%" },
-      { label: "Purity", value: "Min 95%" },
       { label: "Colour", value: "Creamy white to light golden, as agreed" },
       { label: "Processing", value: "Steam, double polished, sortexed" },
     ],
@@ -312,12 +292,9 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
     process:
       "Paddy is milled as raw rice or steamed before milling, then polished and sortexed. Grains are graded by length to remove broken, chalky and discoloured grains before packing.",
     specs: [
-      { label: "Average grain length", value: "7.8–8.0 mm (typical)" },
-      { label: "Moisture", value: "Max 12.5%" },
-      { label: "Broken grains", value: "Max 2%" },
-      { label: "Damaged and discoloured", value: "Max 0.5%" },
-      { label: "Purity", value: "Min 95%" },
       { label: "Types", value: "Raw (white) and steam, on request" },
+      { label: "Colour", value: "White (raw) or creamy white (steam)" },
+      { label: "Processing", value: "Polished, sortexed" },
     ],
     packagingOptions: [
       "1 kg and 5 kg printed or plain retail bags",
@@ -334,12 +311,8 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
     process:
       "Paddy is soaked, steamed and dried before milling, which sets the starch and gives the sella colour. It is then hulled, polished, sortexed and graded by length before packing.",
     specs: [
-      { label: "Average grain length", value: "8.2 mm (typical)" },
-      { label: "Moisture", value: "Max 12.5%" },
-      { label: "Broken grains", value: "Max 1%" },
-      { label: "Damaged and discoloured", value: "Max 0.5%" },
-      { label: "Purity", value: "Min 95%" },
       { label: "Colour", value: "Golden sella or creamy (white) sella" },
+      { label: "Processing", value: "Parboiled (sella), polished, sortexed" },
     ],
     packagingOptions: [
       "5 kg printed or plain retail bags",
@@ -356,11 +329,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
     process:
       "Paddy is hulled, milled and polished, then sortexed and graded by the percentage of broken grains. Lots are blended to the grade the buyer needs and packed in PP bags.",
     specs: [
-      { label: "Average grain length", value: "6.0 mm (typical)" },
-      { label: "Moisture", value: "Max 14%" },
-      { label: "Broken grains", value: "Grades of 5%, 10%, 15%, 25% and 100% broken" },
-      { label: "Damaged and discoloured", value: "Max 1% (typical for 5% grade)" },
-      { label: "Chalky grains", value: "Max 6% (typical)" },
+      { label: "Broken grades", value: "Choice of 5%, 10%, 15%, 25% and 100% broken" },
       { label: "Processing", value: "Long grain white, double polished, sortexed" },
     ],
     packagingOptions: [
@@ -449,10 +418,6 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
       "Fresh rhizomes are boiled, sun-dried and polished, then cleaned of stones and dust. The dried fingers are milled, sieved to the required mesh and packed.",
     specs: [
       { label: "Colour", value: "Bright yellow to yellow orange" },
-      { label: "Curcumin", value: "Approx. 2–3% (typical), lab test on request" },
-      { label: "Moisture", value: "Max 10%" },
-      { label: "Total ash", value: "Max 7%" },
-      { label: "Acid insoluble ash", value: "Max 1.5%" },
       { label: "Mesh size", value: "60–80 mesh or as per buyer's specification" },
       { label: "Additives", value: "None, no added colour" },
     ],
@@ -473,9 +438,6 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
     specs: [
       { label: "Form", value: "Whole dried fingers, polished" },
       { label: "Colour", value: "Deep yellow to orange core" },
-      { label: "Curcumin", value: "Approx. 2–3% (typical), lab test on request" },
-      { label: "Moisture", value: "Max 10%" },
-      { label: "Foreign matter", value: "Max 1%" },
       { label: "Size", value: "Fingers approx. 3–7 cm, or as per buyer's specification" },
     ],
     packagingOptions: [
@@ -494,10 +456,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
     specs: [
       { label: "Colour", value: "Bright red to deep red" },
       { label: "Pungency", value: "Medium to hot, heat grades on request" },
-      { label: "Moisture", value: "Max 11%" },
-      { label: "Total ash", value: "Max 8%" },
       { label: "Mesh size", value: "40–60 mesh or as per buyer's specification" },
-      { label: "Aflatoxin", value: "Lab test to buyer's limits on request" },
       { label: "Additives", value: "None, no added colour" },
     ],
     packagingOptions: [
@@ -552,4 +511,27 @@ export const PRODUCT_DETAILS: Record<string, ProductDetails> = {
     ],
     uses: ["Fresh fruit retail", "Wholesale markets", "Juice processing"],
   },
+};
+
+// Shown under the specifications in place of laboratory figures, which differ from lot to lot.
+const SALT_LAB = "Sodium chloride, moisture and mineral content differ from lot to lot. We can arrange a laboratory test and a certificate of analysis for the lot you order.";
+const RICE_LAB = "Grain length, moisture, broken percentage and purity are confirmed for each lot. Tell us the limits you need. We can arrange a laboratory test, and the agreed figures are written in your proforma invoice.";
+const TURMERIC_LAB = "Curcumin, moisture, ash and heavy metals can be laboratory tested against your market's limits. Tell us your country and we will agree the tests before you order.";
+const CHILLI_LAB = "Heat level, moisture, ash and aflatoxin can be laboratory tested against your market's limits. Tell us your country and we will agree the tests before you order.";
+
+export const LAB_NOTES: Record<string, string> = {
+  "dark-pink-food-grade-salt": SALT_LAB,
+  "light-pink-food-grade-salt": SALT_LAB,
+  "white-food-grade-salt": SALT_LAB,
+  "black-salt": SALT_LAB,
+  "bath-salt": SALT_LAB,
+  "animal-licking-salt": SALT_LAB,
+  "industrial-rock-salt": SALT_LAB,
+  "basmati-1121-steam": RICE_LAB,
+  "basmati-1847": RICE_LAB,
+  "basmati-1509-sella": RICE_LAB,
+  "irri-6": RICE_LAB,
+  "turmeric-powder": TURMERIC_LAB,
+  "turmeric-finger": TURMERIC_LAB,
+  "red-chilli-powder": CHILLI_LAB,
 };

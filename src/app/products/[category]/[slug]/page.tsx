@@ -9,6 +9,7 @@ import { getCategory, getProduct, getProducts, getProductsByCategory } from "@/l
 import { breadcrumbs, pageMeta, productTitle, joinOr } from "@/lib/seo";
 import { whatsAppUrl } from "@/lib/whatsapp";
 import { company } from "@/data/company";
+import { LAB_NOTES } from "@/data/productDetails";
 import { PRODUCT_SEO } from "@/data/seoText";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { SITE_URL } from "@/lib/site";
@@ -72,6 +73,13 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
             <>
               <h2 className="mt-8 text-[1.6rem]">Specifications</h2>
               <div className="mt-3"><SpecTable caption={`${product.name} specifications`} specs={product.specs} /></div>
+              {LAB_NOTES[product.slug] && (
+                <div className="mt-5 rounded-tile border border-line p-5">
+                  <h3 className="m-0 text-[1.15rem]">Laboratory figures</h3>
+                  <p className="mt-2">{LAB_NOTES[product.slug]}</p>
+                  <p className="m-0 mt-3"><Link href={`/contact?category=${category.slug}&product=${product.slug}&inquiry=certificate&name=${encodeURIComponent("Lab-tested specification")}`} className="font-semibold">Request a lab-tested specification</Link></p>
+                </div>
+              )}
             </>
           )}
           {product.packagingOptions.length > 0 && (
