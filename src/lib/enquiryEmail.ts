@@ -19,10 +19,10 @@ const button = (href: string, label: string, background: string, color: string) 
   `<td style="padding:0 10px 10px 0"><a href="${esc(href)}" style="${FONT}display:inline-block;padding:12px 22px;border-radius:4px;background:${background};color:${color};font-size:15px;font-weight:bold;text-decoration:none">${label}</a></td>`;
 
 const section = (title: string, rows: [string, string][]) => `
-<tr><td style="${FONT}padding:24px 32px 0">
+<tr><td style="${FONT}padding:24px 24px 0">
 <p style="margin:0 0 8px;font-size:13px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#14653f">${title}</p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">${rows.filter(([, v]) => v).map(([label, v]) => `
-<tr><td width="130" valign="top" style="${FONT}padding:10px 12px 10px 0;border-top:1px solid #c9dccf;font-size:14px;color:#55625a">${label}</td>
+<tr><td width="84" valign="top" style="${FONT}padding:10px 12px 10px 0;border-top:1px solid #c9dccf;font-size:14px;color:#55625a">${label}</td>
 <td valign="top" style="${FONT}padding:10px 0;border-top:1px solid #c9dccf;font-size:15px;font-weight:bold;color:#15201a;word-break:break-word">${esc(v)}</td></tr>`).join("")}
 </table></td></tr>`;
 
@@ -47,25 +47,25 @@ export function buildEnquiryEmail(v: EnquiryInput, names: { category: string; pr
 <body style="margin:0;padding:0;background:#e4f1e8">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#e4f1e8"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="max-width:600px;background:#ffffff;border-radius:12px;overflow:hidden">
-<tr><td bgcolor="#0e3b2c" style="background:#0e3b2c;padding:22px 32px;border-bottom:4px solid #d9a93d">
+<tr><td bgcolor="#0e3b2c" style="background:#0e3b2c;padding:22px 24px;border-bottom:4px solid #d9a93d">
 <p style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:26px;font-weight:bold;color:#ffffff">Drake <span style="color:#d9a93d">Passage</span></p>
 <p style="${FONT}margin:4px 0 0;font-size:13px;color:#d3e8da">New enquiry from your website</p>
 </td></tr>
-<tr><td style="${FONT}padding:28px 32px 0">
+<tr><td style="${FONT}padding:28px 24px 0">
 <p style="margin:0 0 12px"><span style="display:inline-block;padding:5px 12px;border-radius:4px;background:#f9eed0;font-size:13px;font-weight:bold;color:#15201a">${esc(type)}</span></p>
 <h1 style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:26px;line-height:1.25;color:#15201a">${esc(item)}</h1>
 <p style="margin:8px 0 0;font-size:14px;color:#55625a">Received ${esc(received)}</p>
 </td></tr>
 ${section("Order details", order)}
 ${section("Buyer details", buyer)}
-<tr><td style="${FONT}padding:24px 32px 0">
+<tr><td style="${FONT}padding:24px 24px 0">
 <p style="margin:0 0 8px;font-size:13px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:#14653f">Message</p>
 <div style="padding:16px 18px;border-left:4px solid #17734a;background:#f2f8f4;font-size:15px;line-height:1.6;color:#15201a;word-break:break-word">${esc(v.message).replace(/\r\n|\r|\n/g, "<br>")}</div>
 </td></tr>
-<tr><td style="padding:26px 32px 14px"><table role="presentation" cellpadding="0" cellspacing="0"><tr>
+<tr><td style="padding:26px 24px 14px"><table role="presentation" cellpadding="0" cellspacing="0"><tr>
 ${button(mailto, "Reply by email", "#17734a", "#ffffff")}${wa ? button(`https://wa.me/${wa}?text=${encodeURIComponent(greeting)}`, "WhatsApp the buyer", "#25d366", "#0e3b2c") : ""}
 </tr></table></td></tr>
-<tr><td bgcolor="#f2f8f4" style="${FONT}background:#f2f8f4;padding:16px 32px;font-size:13px;line-height:1.5;color:#55625a">You can also press Reply in your mail app. Your answer goes straight to the buyer.<br>Check the buyer before you share bank details or send samples.</td></tr>
+<tr><td bgcolor="#f2f8f4" style="${FONT}background:#f2f8f4;padding:16px 24px;font-size:13px;line-height:1.5;color:#55625a">You can also press Reply in your mail app. Your answer goes straight to the buyer.<br>Check the buyer before you share bank details or send samples.</td></tr>
 </table></td></tr></table>
 </body></html>`;
   return { subject, text, html };
