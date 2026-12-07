@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+/* "Emerald and gold" palette, chosen by the client. The token names predate
+   it (navy/teal/salt) and are kept so components need no renaming: --navy is
+   now the deep green, --teal the emerald, --teal-bright the gold accent. */
+:root {
+  --navy: #0e3b2c;
+  --teal: #17734a;
+  --teal-hover: #125c3b;
+  --teal-bright: #d9a93d;
+  /* Darker than --teal so inline text links meet WCAG AA (4.5:1) on every
+     tinted background below. */
+  --teal-text: #14653f;
+  /* Page base and section tints: the client asked for colour in the empty
+     areas instead of white. White is kept for cards and form fields. */
+  --salt: #e4f1e8;
+  --gold-soft: #f9eed0;
+  --leaf: #d3e8da;
+  --header: #f2f8f4;
+  --ink: #15201a;
+  --line: #c9dccf;
+  --muted: #55625a;
+  --danger: #b42318;
+  --success: #1b7f4c;
+  --whatsapp: #25d366;
+  --dur-micro: 160ms;
+  --dur-component: 280ms;
+}
+
+@theme inline {
+  --color-navy: var(--navy);
+  --color-teal: var(--teal);
+  --color-teal-hover: var(--teal-hover);
+  --color-gold-soft: var(--gold-soft);
+  --color-leaf: var(--leaf);
+  --color-header: var(--header);
+  --color-teal-text: var(--teal-text);
+  --color-teal-bright: var(--teal-bright);
+  --color-salt: var(--salt);
+  --color-ink: var(--ink);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --color-whatsapp: var(--whatsapp);
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-body: var(--font-source-sans), system-ui, sans-serif;
+  --radius-control: 4px;
+  --radius-tile: 12px;
+}
+
+@layer base {
+  html {
+    background: var(--salt);
+    color: var(--ink);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-body);
+    font-size: 1.125rem;
+    line-height: 1.55;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  h1 { font-size: clamp(2.25rem, 1.5rem + 2.5vw, 3.5rem); }
+  h2 { font-size: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem); }
+  h3 { font-size: clamp(1.375rem, 1.2rem + 0.5vw, 1.625rem); }
+
+  p { max-width: 70ch; }
+
+  a { color: var(--teal-text); text-decoration: underline; text-underline-offset: 3px; }
+
+  :focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+  :where(footer, .bg-navy) :focus-visible { outline-color: var(--teal-bright); }
+
+  /* Safety net: a future link dropped into a navy-background block without
+     its own color class would otherwise inherit --teal-text, which is too
+     dark to read on --navy. Every current navy-context link already sets
+     its own color, so this has no visible effect today. */
+  :where(footer, .bg-navy) a { color: var(--teal-bright); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
