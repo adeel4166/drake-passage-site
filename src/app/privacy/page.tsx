@@ -16,6 +16,7 @@ const SECTIONS: { title: string; points: string[] }[] = [
       "When you send the enquiry form: your name, email, the product, destination and quantity you need, your message, and your company and phone number if you give them.",
       "When you contact us by email, phone or WhatsApp: your contact details and what you send us.",
       "When you order: the details needed for the invoice, shipping and export documents.",
+      "When you visit the website: anonymous visit statistics, such as the page viewed, the country, the type of device and the website you came from. This is measured by Vercel Web Analytics without cookies.",
     ],
   },
   {
