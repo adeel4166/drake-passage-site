@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { CategoryGrid } from "@/components/home/CategoryGrid";
 import { getCategories, getProductsByCategory, groupBySubCategory } from "@/lib/catalog";
 
-export const metadata: Metadata = {
-  title: "Salt, rice, produce, spices and fruit from Pakistan",
-  description: "Himalayan pink salt grades, lamps and decor, Basmati 1121, 1509, 1847 and IRRI-6 rice, potatoes, onions, turmeric, red chilli, mango and Kinnow oranges. Exported from Pakistan.",
-  alternates: { canonical: "/products" },
-};
+export const metadata: Metadata = pageMeta({
+  title: "Export products: salt, rice, spices, fruit",
+  description: "All our export products from Pakistan: Himalayan salt and lamps, Basmati and IRRI-6 rice, potatoes, onions, turmeric, red chilli, mangoes and Kinnow.",
+  path: "/products",
+});
 
 export default function ProductsPage() {
   const categories = getCategories();

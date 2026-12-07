@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { GUIDES } from "@/data/guides";
 import { whatsAppUrl } from "@/lib/whatsapp";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Guides for importers buying from Pakistan",
   description: "Practical guides for wholesale buyers: trade terms, rice types, Himalayan salt grain sizes, import documents and a season calendar for Pakistani produce.",
-  alternates: { canonical: "/insights" },
-};
+  path: "/insights",
+});
 
 const CARDS = [
   ...GUIDES.map((g) => ({ title: g.title, text: g.description, href: `/insights/${g.slug}` })),

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
@@ -7,11 +8,11 @@ import { LoadingIllustration } from "@/components/ui/LoadingIllustration";
 import { CLAIM_STEPS, DOCUMENTS, DUTIES, LOADING_CHECKS, ORDER_STEPS, SERVICES } from "@/data/services";
 import { whatsAppUrl } from "@/lib/whatsapp";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Export services and order process",
-  description: "How we handle your order from Pakistan: sourcing, samples, packing, inspection, export documents and shipping from Karachi, with who does what on each trade term.",
-  alternates: { canonical: "/services" },
-};
+  description: "How we handle your order from Pakistan: sourcing, samples, packing, inspection, documents and shipping from Karachi, and who does what on each term.",
+  path: "/services",
+});
 
 export default function ServicesPage() {
   return (

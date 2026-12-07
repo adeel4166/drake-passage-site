@@ -25,12 +25,14 @@ const sourceSans = Source_Sans_3({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Salt, rice, produce, spices and fruit exporters in Pakistan | Drake Passage",
+    default: "Himalayan Salt & Rice Exporter in Pakistan | Drake Passage",
     template: "%s | Drake Passage",
   },
   description:
-    "Drake Passage (Private) Limited, Lahore: exporters of Himalayan salt, Basmati rice, potatoes, onions, spices, mangoes and Kinnow oranges. FOB, CIF, CNF or Ex-Works quotes, samples by courier.",
-  alternates: { canonical: "/" },
+    "Drake Passage exports Himalayan salt, Basmati rice, potatoes, onions, spices, mangoes and Kinnow from Pakistan. Samples by DHL, FOB, CNF and CIF quotes.",
+  // Set GOOGLE_SITE_VERIFICATION to the code from Google Search Console ("HTML tag" method).
+  verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
   openGraph: { type: "website", siteName: "Drake Passage", locale: "en_GB" },
 };
 

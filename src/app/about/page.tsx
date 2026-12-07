@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
@@ -9,11 +10,11 @@ import { getCategories, getProductsByCategory } from "@/lib/catalog";
 import { joinOr } from "@/lib/seo";
 import { whatsAppUrl } from "@/lib/whatsapp";
 
-export const metadata: Metadata = {
-  title: "About us: who we are and how to check us",
+export const metadata: Metadata = pageMeta({
+  title: "About us: export company in Lahore",
   description: "Drake Passage (Private) Limited is an export company in Lahore, Pakistan. Our office address, where each product comes from, and how to check us before you pay.",
-  alternates: { canonical: "/about" },
-};
+  path: "/about",
+});
 
 const CHECKS: { title: string; detail: string }[] = [
   { title: "Meet us on a video call", detail: "Ask for a video call before you order. Speak to us directly and ask about the product, packing and shipment." },

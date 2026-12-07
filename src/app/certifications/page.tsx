@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { OriginFigure } from "@/components/ui/OriginFigure";
 import { ORIGIN_PHOTOS } from "@/data/origin";
@@ -10,11 +11,11 @@ import { ARRANGE_STEPS, CERTIFICATES, TESTS, WARNING_SIGNS } from "@/data/certif
 import { company } from "@/data/company";
 import { whatsAppUrl } from "@/lib/whatsapp";
 
-export const metadata: Metadata = {
-  title: "Certifications and documents",
-  description: "Certificate of origin, COA, SGS inspection and phytosanitary certificate for goods from Pakistan: what each one shows, who issues it and how to check it is genuine.",
-  alternates: { canonical: "/certifications" },
-};
+export const metadata: Metadata = pageMeta({
+  title: "Export certificates and documents",
+  description: "Certificate of origin, COA, SGS inspection and phytosanitary certificate from Pakistan: what each one shows, who issues it and how to check it.",
+  path: "/certifications",
+});
 
 const PHOTO = ORIGIN_PHOTOS.find((p) => p.id === "paddy-chunian");
 

@@ -1,21 +1,9 @@
 import nodemailer from "nodemailer";
+import { getCategory, getProduct } from "@/lib/catalog";
 import type { EnquiryInput } from "@/lib/enquiry";
+import { buildEnquiryEmail } from "@/lib/enquiryEmail";
 
 // Server only: reads the mailbox password. Import it from route handlers, never from a component.
-
-const SUBJECTS: Record<string, string> = { quote: "Quote request", sample: "Sample request", certificate: "Documents request" };
-
-export function buildEnquiryEmail(v: EnquiryInput): { subject: string; text: string } {
-  const rows: [string, string][] = [
-    ["Name", v.fullName], ["Email", v.email], ["Company", v.company], ["Phone", v.phone],
-    ["Category", v.category], ["Product", v.product], ["Destination", v.destination],
-    ["Quantity", v.quantity], ["Trade term", v.tradeTerm],
-  ];
-  return {
-    subject: `${SUBJECTS[v.enquiryType] ?? "Enquiry"}: ${v.category}${v.product ? ` / ${v.product}` : ""}`,
-    text: `${rows.filter(([, value]) => value).map(([label, value]) => `${label}: ${value}`).join("\n")}\n\nMessage:\n${v.message}\n\nSent from the Drake Passage website. Press Reply to answer the buyer.`,
-  };
-}
 
 export async function deliverEnquiry(v: EnquiryInput): Promise<void> {
   const user = process.env.SMTP_USER?.trim();
@@ -39,6 +27,9 @@ export async function deliverEnquiry(v: EnquiryInput): Promise<void> {
     from: { name: "Drake Passage website", address: user },
     to: process.env.ENQUIRY_TO?.trim() || user,
     replyTo: { name: v.fullName, address: v.email },
-    ...buildEnquiryEmail(v),
+    ...buildEnquiryEmail(v, {
+      category: getCategory(v.category)?.name ?? v.category,
+      product: v.product ? (getProduct(v.category, v.product)?.name ?? v.product) : "",
+    }),
   });
 }

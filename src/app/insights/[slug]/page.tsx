@@ -3,6 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/Container";
 import { DataTable } from "@/components/ui/DataTable";
+import { JsonLd } from "@/components/ui/JsonLd";
+import { breadcrumbs, pageMeta } from "@/lib/seo";
+import { CONTENT_UPDATED, SITE_URL } from "@/lib/site";
+import { company } from "@/data/company";
 import { Button } from "@/components/ui/Button";
 import { GUIDES, GUIDES_UPDATED, getGuide } from "@/data/guides";
 
@@ -15,7 +19,7 @@ export function generateStaticParams(): Params[] {
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const guide = getGuide((await params).slug);
   if (!guide) return {};
-  return { title: guide.title, description: guide.description, alternates: { canonical: `/insights/${guide.slug}` } };
+  return pageMeta({ title: guide.title, description: guide.description, path: `/insights/${guide.slug}`, type: "article" });
 }
 
 export default async function GuidePage({ params }: { params: Promise<Params> }) {
@@ -23,6 +27,10 @@ export default async function GuidePage({ params }: { params: Promise<Params> })
   if (!guide) notFound();
   return (
     <Container className="py-16">
+      <JsonLd data={{ "@graph": [
+        { "@type": "Article", headline: guide.title, description: guide.description, url: `${SITE_URL}/insights/${guide.slug}`, image: `${SITE_URL}/opengraph-image`, datePublished: "2026-12-07", dateModified: CONTENT_UPDATED, author: { "@type": "Organization", name: company.name, url: SITE_URL }, publisher: { "@type": "Organization", name: company.name, logo: `${SITE_URL}/logo.png` } },
+        breadcrumbs(SITE_URL, [["Insights", "/insights"], [guide.title, `/insights/${guide.slug}`]]),
+      ] }} />
       <article className="max-w-3xl">
         <p className="m-0 text-[15px]"><Link href="/insights">Insights</Link></p>
         <h1 className="mt-2">{guide.title}</h1>

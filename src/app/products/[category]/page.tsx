@@ -8,10 +8,12 @@ import { OriginFigure } from "@/components/ui/OriginFigure";
 import { ProductGroups } from "@/components/products/ProductGroups";
 import { getCategories, getCategory, groupBySubCategory } from "@/lib/catalog";
 import { getOriginPhotos } from "@/lib/origin";
-import { categoryTitle, joinOr } from "@/lib/seo";
-import { company } from "@/data/company";
+import { breadcrumbs, categoryTitle, pageMeta } from "@/lib/seo";
+import { CATEGORY_SEO } from "@/data/seoText";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { whatsAppUrl } from "@/lib/whatsapp";
 import { SITE_URL } from "@/lib/site";
+import { getGuide } from "@/data/guides";
 import { BUYER_NOTES, SEASONS } from "@/data/trade";
 
 type Params = { category: string };
@@ -23,35 +25,24 @@ export function generateStaticParams(): Params[] {
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const category = getCategory((await params).category);
   if (!category) return {};
-  return {
-    title: categoryTitle(category),
-    description: `${category.tagline}. ${joinOr(company.tradeTerms)} quotes from Drake Passage, Lahore, Pakistan; samples by courier, documents on request.`,
-    alternates: { canonical: `/products/${category.slug}` },
-  };
+  return pageMeta({ title: categoryTitle(category), description: CATEGORY_SEO[category.slug]?.description ?? category.description, path: `/products/${category.slug}`, image: category.heroImage });
 }
 
 export default async function CategoryPage({ params }: { params: Promise<Params> }) {
   const category = getCategory((await params).category);
   if (!category) notFound();
+  const guide = getGuide(category.slug === "salt" ? "himalayan-salt-grain-sizes" : category.slug === "rice" ? "steam-vs-sella-rice" : "import-documents-from-pakistan")!;
   const groups = groupBySubCategory(category);
   const originPhotos = category.originPhotoIds ? getOriginPhotos(category.originPhotoIds) : [];
-  const breadcrumbJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Products", item: `${SITE_URL}/products` },
-      { "@type": "ListItem", position: 2, name: category.name, item: `${SITE_URL}/products/${category.slug}` },
-    ],
-  };
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+      <JsonLd data={breadcrumbs(SITE_URL, [["Products", "/products"], [category.name, `/products/${category.slug}`]])} />
       <div className="relative h-[40vh] min-h-[280px] bg-navy">
         <Image src={category.heroImage} alt={`${category.name}: ${category.tagline}`} fill preload sizes="100vw" className="object-cover opacity-80" />
       </div>
       <Container className="py-12">
         <p className="m-0 text-[15px]"><Link href="/products">Products</Link></p>
-        <h1 className="mt-2">{category.name}</h1>
+        <h1 className="mt-2">{CATEGORY_SEO[category.slug]?.heading ?? category.name}</h1>
         <p className="mt-3 text-muted text-[1.2rem]">{category.tagline}</p>
         <p className="mt-3 text-muted text-[15px] max-w-prose">{category.description}</p>
         <div className="mt-6 flex flex-wrap gap-3">
@@ -70,6 +61,7 @@ export default async function CategoryPage({ params }: { params: Promise<Params>
               {SEASONS.filter((s) => s.category === category.slug).map((s) => <div key={s.name}><dt className="font-semibold">{s.name}</dt><dd className="m-0 text-muted">{s.summary}.</dd></div>)}
             </dl>
             <p className="mb-0 mt-4"><Link href="/season-calendar">See the season calendar</Link></p>
+            <p className="mb-0 mt-2"><Link href={`/insights/${guide.slug}`}>Guide: {guide.title}</Link></p>
           </div>
         </section>
         {originPhotos.length > 0 && (

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
@@ -12,11 +13,17 @@ import { FinalCta } from "@/components/home/FinalCta";
 import { PROCESS_STEPS } from "@/data/process";
 import { getCategories } from "@/lib/catalog";
 import { company } from "@/data/company";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { SITE_URL } from "@/lib/site";
 
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  openGraph: { type: "website", siteName: "Drake Passage", locale: "en_GB", url: "/", images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Drake Passage" }] },
+};
+
 const orgJsonLd = {
-  "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": `${SITE_URL}/#organization`,
   name: company.legalName,
   alternateName: company.name,
   taxID: company.ntn,
@@ -45,7 +52,7 @@ export default function Home() {
   const slides = categories.map((c) => ({ slug: c.slug, kicker: c.slide.kicker, title: c.slide.title, tagline: c.tagline, image: c.heroImage }));
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
+      <JsonLd data={{ "@graph": [orgJsonLd, { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: company.name, url: `${SITE_URL}/`, publisher: { "@id": `${SITE_URL}/#organization` } }] }} />
       <h1 className="sr-only">{company.legalName}: salt, rice, produce, spices and fruit exported from Pakistan</h1>
       <CategorySlider slides={slides} />
 

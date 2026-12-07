@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Container } from "@/components/ui/Container";
 import { ContactDetails } from "@/components/contact/ContactDetails";
 import { EnquiryFormLoader } from "@/components/contact/EnquiryFormLoader";
 import { getCategories, getProductsByCategory } from "@/lib/catalog";
 import { FaqList } from "@/components/ui/FaqList";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { FAQS } from "@/data/faq";
 import { company } from "@/data/company";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Contact: get a quote or a sample",
   description: `Request a quote, a sample or export documents from Drake Passage, Lahore. WhatsApp or phone ${company.phoneDisplay}, email, ${company.hours}.`,
-  alternates: { canonical: "/contact" },
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
   const formCategories = getCategories().map((c) => ({
@@ -20,6 +22,7 @@ export default function ContactPage() {
 
   return (
     <Container className="py-16">
+      <JsonLd data={{ "@type": "FAQPage", mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) }} />
       <h1>Let&apos;s move your next shipment</h1>
       <p className="mt-4 text-muted">Tell us what you need, where it is going, and the quantity.</p>
       <div className="mt-10 grid gap-10 lg:grid-cols-12">

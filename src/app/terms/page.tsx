@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { company } from "@/data/company";
 import { TERMS, TERMS_UPDATED } from "@/data/terms";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Terms and conditions of sale",
   description: "Drake Passage export terms: orders, payment by advance, LC or agreed terms, trade terms, samples, quality, inspection, claims, cancellation and disputes.",
-  alternates: { canonical: "/terms" },
-};
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (

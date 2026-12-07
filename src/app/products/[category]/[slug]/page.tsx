@@ -5,10 +5,12 @@ import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { SpecTable } from "@/components/ui/SpecTable";
-import { getCategory, getProduct, getProducts } from "@/lib/catalog";
-import { productTitle, lowerFirst, joinOr } from "@/lib/seo";
+import { getCategory, getProduct, getProducts, getProductsByCategory } from "@/lib/catalog";
+import { breadcrumbs, pageMeta, productTitle, joinOr } from "@/lib/seo";
 import { whatsAppUrl } from "@/lib/whatsapp";
 import { company } from "@/data/company";
+import { PRODUCT_SEO } from "@/data/seoText";
+import { JsonLd } from "@/components/ui/JsonLd";
 import { SITE_URL } from "@/lib/site";
 import { HS_NOTE, LOAD_FALLBACK, TRADE_FACTS, seasonFor } from "@/data/trade";
 
@@ -23,11 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const category = getCategory(c);
   const product = getProduct(c, slug);
   if (!category || !product) return {};
-  return {
-    title: productTitle(product),
-    description: `${product.name} from Pakistan: ${lowerFirst(product.tagline)}. Origin, specifications and packing, with ${joinOr(product.supportedTradeTerms)} quotes from Drake Passage, Lahore.`,
-    alternates: { canonical: `/products/${category.slug}/${product.slug}` },
-  };
+  return pageMeta({ title: productTitle(product), description: PRODUCT_SEO[product.slug]?.description ?? product.summary, path: `/products/${category.slug}/${product.slug}`, image: product.images[0] });
 }
 
 export default async function ProductPage({ params }: { params: Promise<Params> }) {
@@ -38,31 +36,13 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
 
   const trade = TRADE_FACTS[product.slug];
   const season = seasonFor(product.slug);
-  const productUrl = `${SITE_URL}/products/${category.slug}/${product.slug}`;
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: product.name,
-    description: `${product.tagline}. ${product.summary}`,
-    image: `${SITE_URL}${product.images[0]}`,
-    url: productUrl,
-    category: category.name,
-    brand: { "@type": "Organization", name: company.legalName },
-  };
-  const breadcrumbJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Products", item: `${SITE_URL}/products` },
-      { "@type": "ListItem", position: 2, name: category.name, item: `${SITE_URL}/products/${category.slug}` },
-      { "@type": "ListItem", position: 3, name: product.name, item: productUrl },
-    ],
-  };
+  const path = `/products/${category.slug}/${product.slug}`;
+  const others = getProductsByCategory(category.slug).filter((p) => p.slug !== product.slug).slice(0, 6);
 
   return (
     <Container className="py-12">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+      {/* No Product schema: Google reports an error for it without a price, review or rating. */}
+      <JsonLd data={breadcrumbs(SITE_URL, [["Products", "/products"], [category.name, `/products/${category.slug}`], [product.name, path]])} />
       <p className="m-0 text-[15px]">
         <Link href="/products">Products</Link> / <Link href={`/products/${category.slug}`}>{category.name}</Link>
       </p>
@@ -128,6 +108,14 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
           </div>
         </div>
       </div>
+      {others.length > 0 && (
+        <section className="mt-14 border-t border-line pt-8">
+          <h2 className="text-[1.6rem]">More {category.name.toLowerCase()}</h2>
+          <ul className="m-0 mt-4 grid list-none gap-2 p-0 sm:grid-cols-2 lg:grid-cols-3">
+            {others.map((p) => <li key={p.slug}><Link href={`/products/${category.slug}/${p.slug}`}>{p.name}</Link></li>)}
+          </ul>
+        </section>
+      )}
     </Container>
   );
 }

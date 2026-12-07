@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
@@ -8,11 +9,11 @@ import { PRIVATE_LABEL_PRODUCTS, PRIVATE_LABEL_STEPS } from "@/data/privateLabel
 import { getProduct } from "@/lib/catalog";
 import { whatsAppUrl } from "@/lib/whatsapp";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Private label salt, rice and spices",
   description: "Himalayan salt, Basmati rice and spices from Pakistan packed under your own brand. Pack types and sizes, the order steps and what to send us for a quote.",
-  alternates: { canonical: "/private-label" },
-};
+  path: "/private-label",
+});
 
 export default function PrivateLabelPage() {
   return (

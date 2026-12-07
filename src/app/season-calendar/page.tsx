@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { MONTHS, SEASONS } from "@/data/trade";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Season calendar for Pakistani produce",
   description: "When to buy from Pakistan: harvest and supply months for Basmati and IRRI-6 rice, potatoes, onions, red chilli, turmeric, mangoes and Kinnow.",
-  alternates: { canonical: "/season-calendar" },
-};
+  path: "/season-calendar",
+});
 
 export default function SeasonCalendarPage() {
   return (

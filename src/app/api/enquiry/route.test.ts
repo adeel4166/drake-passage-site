@@ -38,9 +38,10 @@ describe("POST /api/enquiry", () => {
     expect(res.status).toBe(200);
     expect(createTransport.mock.calls[0][0]).toMatchObject({ auth: { pass: "abcdefghijklmnop" }, secure: true });
     const mail = sendMail.mock.calls[0][0];
-    expect(mail).toMatchObject({ to: "sales@example.com", replyTo: { address: "amina@importco.ae" }, subject: "Quote request: rice / irri-6" });
+    expect(mail).toMatchObject({ to: "sales@example.com", replyTo: { address: "amina@importco.ae" }, subject: "Quote request: IRRI-6, United Arab Emirates" });
     expect(mail.text).toContain("Quantity: 2 x 40ft containers");
     expect(mail.text).not.toContain("Phone:");
+    expect(mail.html).toContain("2 x 40ft containers");
   });
 
   it("sends nothing when the honeypot is filled, but looks successful", async () => {
